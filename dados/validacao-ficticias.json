@@ -1,0 +1,28 @@
+{
+  "aviso": "Conjunto de VALIDAÇÃO, com mensagens FICTÍCIAS escritas depois das regras e avaliadas uma única vez, sem ajustar as regras em seguida. Nomes, números, valores e links são inventados.",
+  "mensagens": [
+    { "id": "V01", "esperado": "golpe", "tipo": "FALSO_PARENTE", "texto": "Oi vovó, sou eu o Lucas, esse é meu whats novo. Tô numa situação chata, preciso pagar o conserto do carro, consegue me ajudar com 1.400? Te devolvo semana que vem" },
+    { "id": "V02", "esperado": "golpe", "tipo": "FALSO_PARENTE", "texto": "Madrinha, aqui é a Bia. O celular antigo deu pane. Preciso quitar uma dívida hoje, me manda 500 reais nessa conta que é da minha amiga?" },
+    { "id": "V03", "esperado": "golpe", "tipo": "FALSA_CENTRAL", "texto": "Banco informa: tentativa de transferência não reconhecida de R$ 4.200. Caso não tenha sido você, responda 1 para falar com a central de segurança." },
+    { "id": "V04", "esperado": "golpe", "tipo": "FALSA_CENTRAL", "texto": "Olá, sou o gerente da sua agência. Detectamos fraude na sua conta e precisamos que o senhor faça uma transferência de teste para a conta protegida do banco." },
+    { "id": "V05", "esperado": "golpe", "tipo": "PEDIDO_CODIGO", "texto": "Boa tarde! Sou do suporte do WhatsApp. Sua conta será desativada. Envie o código de 6 dígitos que chegou por SMS para manter seu número." },
+    { "id": "V06", "esperado": "golpe", "tipo": "FALSA_ENTREGA", "texto": "Sua encomenda foi taxada pela Receita. Efetue o pagamento do imposto em encomenda-liberacao.vip para receber em casa." },
+    { "id": "V07", "esperado": "golpe", "tipo": "FALSO_PREMIO", "texto": "Você foi contemplado no sorteio de fim de ano da loja! Clique em premio-natal.click para receber seu prêmio." },
+    { "id": "V08", "esperado": "golpe", "tipo": "FALSO_BENEFICIO", "texto": "Aposentado, seu benefício tem um valor extra liberado de R$ 1.320. Faça a atualização cadastral em meu-inss-beneficio.online" },
+    { "id": "V09", "esperado": "golpe", "tipo": "FALSO_INVESTIMENTO", "texto": "Oportunidade única: aplique em nosso robô de investimentos e tenha retorno garantido todo mês. Fale com a especialista." },
+    { "id": "V10", "esperado": "golpe", "tipo": "LINK_FALSO", "texto": "Santander: seu acesso precisa ser renovado. Acesse santander-renova.com e evite o bloqueio." },
+    { "id": "V11", "esperado": "golpe", "tipo": "FALSO_PREMIO", "texto": "Consta uma dívida em seu nome com prazo de pagamento vencendo hoje. Evite ter o nome negativado, acesse acordo-facil.top" },
+    { "id": "V12", "esperado": "golpe", "tipo": "PEDIDO_CODIGO", "texto": "Oi, aqui é da escola do seu neto, estamos atualizando o cadastro dos responsáveis. Vai chegar um código no seu celular, pode me passar?" },
+
+    { "id": "W01", "esperado": "normal", "tipo": null, "texto": "Mãe, deu tudo certo na prova! Depois te conto." },
+    { "id": "W02", "esperado": "normal", "tipo": null, "texto": "Seu código para entrar no aplicativo é 559201. Ele vale por 5 minutos." },
+    { "id": "W03", "esperado": "normal", "tipo": null, "texto": "Pix enviado com sucesso para Mercearia do Bairro, valor R$ 23,50." },
+    { "id": "W04", "esperado": "normal", "tipo": null, "texto": "O ônibus da excursão sai às 7h em ponto, na frente da igreja." },
+    { "id": "W05", "esperado": "normal", "tipo": null, "texto": "Pai, vou trocar de celular semana que vem, mas o número continua o mesmo." },
+    { "id": "W06", "esperado": "normal", "tipo": null, "texto": "Lembramos que sua parcela do plano de saúde vence amanhã. Se já pagou, desconsidere." },
+    { "id": "W07", "esperado": "normal", "tipo": null, "texto": "Tia, a senhora vai querer carona para o almoço de domingo?" },
+    { "id": "W08", "esperado": "normal", "tipo": null, "texto": "Sua entrega foi reagendada para amanhã. Acompanhe pelo app da loja." },
+    { "id": "W09", "esperado": "normal", "tipo": null, "texto": "Atenção: o banco nunca manda motoboy buscar cartão. Se alguém pedir, desligue." },
+    { "id": "W10", "esperado": "normal", "tipo": null, "texto": "Oi! Sou a Paula da academia, a aula de hidroginástica de amanhã foi cancelada." }
+  ]
+}

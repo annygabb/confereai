@@ -1,0 +1,11 @@
+{
+  "name": "confere-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site que confere se uma mensagem de WhatsApp ou SMS tem cara de golpe, sem enviar a mensagem para servidor nenhum.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/analisador.test.js",
+    "avaliar": "node tests/avaliar.js && node tests/avaliar.js dados/validacao-ficticias.json"
+  }
+}

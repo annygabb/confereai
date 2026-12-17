@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confere Aí — confira a mensagem antes de pagar</title>
+  <meta name="description" content="Recebeu uma mensagem estranha no WhatsApp ou por SMS? Cole aqui e confira se tem cara de golpe antes de fazer Pix. Funciona no navegador, sem enviar a mensagem para ninguém.">
+  <meta name="theme-color" content="#0b4f8a">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conferir">Ir direto para conferir uma mensagem</a>
+
+  <header class="topo">
+    <div class="topo-interno">
+      <a class="marca" href="./" aria-label="Confere Aí, início">
+        <img src="icones/icone.svg" alt="" width="40" height="40">
+        <span>Confere Aí</span>
+      </a>
+      <div class="tamanho-letra" role="group" aria-label="Tamanho da letra">
+        <span class="tamanho-rotulo">Letra</span>
+        <button type="button" data-fonte="normal" aria-pressed="true">A</button>
+        <button type="button" data-fonte="grande" aria-pressed="false">A+</button>
+        <button type="button" data-fonte="maior" aria-pressed="false">A++</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <h1>Recebeu uma mensagem estranha?<br><span>Confere aqui antes de pagar.</span></h1>
+      <p>Cole a mensagem do WhatsApp ou do SMS. Em um segundo você vê se ela tem cara de golpe e o que fazer. A mensagem não sai do seu celular.</p>
+    </section>
+
+    <section id="conferir" class="cartao" aria-labelledby="titulo-conferir">
+      <h2 id="titulo-conferir">1. Cole a mensagem</h2>
+      <label for="mensagem" class="rotulo">Mensagem que você recebeu</label>
+      <textarea id="mensagem" rows="6" placeholder="Toque aqui e cole a mensagem. Exemplo: Oi mãe, mudei de número..." autocomplete="off" spellcheck="false"></textarea>
+      <div class="botoes">
+        <button type="button" id="btn-conferir" class="botao principal">Conferir</button>
+        <button type="button" id="btn-colar" class="botao secundario">Colar mensagem</button>
+        <button type="button" id="btn-limpar" class="botao texto">Limpar</button>
+      </div>
+
+      <div class="exemplos">
+        <p class="exemplos-titulo">Ou teste com um exemplo <strong>fictício</strong>:</p>
+        <div class="exemplos-lista" id="exemplos"></div>
+      </div>
+    </section>
+
+    <section id="resultado" class="cartao resultado" aria-live="polite" hidden>
+      <div class="veredito" id="veredito">
+        <div class="veredito-icone" id="veredito-icone" aria-hidden="true"></div>
+        <div>
+          <p class="veredito-nivel" id="veredito-nivel"></p>
+          <p class="veredito-tipo" id="veredito-tipo"></p>
+        </div>
+      </div>
+      <p class="veredito-texto" id="veredito-texto"></p>
+
+      <div id="bloco-fazer">
+        <h3>O que fazer agora</h3>
+        <ol class="fazer" id="lista-fazer"></ol>
+      </div>
+
+      <div class="acoes" id="acoes">
+        <a class="botao whatsapp" id="btn-whatsapp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          <span id="btn-whatsapp-texto">Avisar meu familiar no WhatsApp</span>
+        </a>
+        <a class="botao secundario" id="btn-ligar" href="#" hidden>Ligar para meu familiar</a>
+        <button type="button" class="botao secundario" id="btn-ouvir">🔊 Ouvir o resultado</button>
+        <button type="button" class="botao secundario" id="btn-simular">Ver o aviso que chega ao familiar</button>
+      </div>
+      <p class="dica" id="dica-familiar">Dica: cadastre seu familiar de confiança lá embaixo para o botão já abrir a conversa com ele.</p>
+
+      <details class="porque" id="bloco-sinais">
+        <summary>Por que o Confere Aí acha isso?</summary>
+        <ul id="lista-sinais"></ul>
+        <div id="lista-links"></div>
+      </details>
+
+      <p class="aviso-pequeno">O resultado é uma estimativa feita por regras, não uma certeza. Na dúvida, não pague e confirme por ligação com a pessoa ou com o banco, no número de sempre.</p>
+    </section>
+
+    <section id="simulacao" class="cartao simulacao" aria-labelledby="titulo-simulacao" hidden>
+      <h2 id="titulo-simulacao">Como o familiar fica sabendo</h2>
+      <p class="selo-simulacao">Demonstração. Nenhum SMS é enviado e ninguém recebe nada sem você tocar no botão do WhatsApp.</p>
+
+      <div class="celulares">
+        <figure class="celular" aria-label="Celular do familiar mostrando a notificação">
+          <div class="celular-tela">
+            <div class="celular-hora" id="sim-hora">14:32</div>
+            <div class="notificacao">
+              <div class="notificacao-topo">
+                <img src="icones/icone.svg" alt="" width="18" height="18">
+                <span>Confere Aí · agora</span>
+              </div>
+              <p class="notificacao-titulo" id="sim-push-titulo"></p>
+              <p class="notificacao-texto" id="sim-push-texto"></p>
+            </div>
+            <div class="sms">
+              <div class="sms-de">SMS · Confere Aí</div>
+              <p id="sim-sms-texto"></p>
+            </div>
+          </div>
+          <figcaption>Celular do familiar: notificação e SMS (simulados)</figcaption>
+        </figure>
+
+        <div class="simulacao-explica">
+          <h3>O que é de verdade e o que é simulado</h3>
+          <ul>
+            <li><strong>WhatsApp: de verdade.</strong> O botão verde abre a conversa com o familiar, com o texto pronto e sem o link perigoso. É só tocar em enviar.</li>
+            <li><strong>Notificação: de verdade neste aparelho.</strong> Toque no botão abaixo para ver como chega uma notificação do navegador.</li>
+            <li><strong>SMS: simulado.</strong> Mandar SMS de verdade exige um serviço pago de envio e um servidor. Fica como próximo passo.</li>
+          </ul>
+          <button type="button" class="botao principal" id="btn-notificacao">Mostrar notificação de verdade</button>
+          <p class="dica" id="notificacao-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="familiar" class="cartao" aria-labelledby="titulo-familiar">
+      <h2 id="titulo-familiar">2. Seu familiar de confiança</h2>
+      <p>Assim o botão do WhatsApp já abre a conversa certa. Os dados ficam só neste celular.</p>
+      <form id="form-familiar" class="formulario">
+        <label for="campo-seu-nome" class="rotulo">Seu nome (como o familiar te chama)</label>
+        <input id="campo-seu-nome" type="text" autocomplete="off" placeholder="Ex.: Mãe, Vó Lúcia">
+
+        <label for="campo-nome" class="rotulo">Nome do familiar</label>
+        <input id="campo-nome" type="text" autocomplete="off" placeholder="Ex.: Ana">
+
+        <label for="campo-telefone" class="rotulo">WhatsApp do familiar, com DDD</label>
+        <input id="campo-telefone" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: (21) 99999-9999">
+
+        <div class="botoes">
+          <button type="submit" class="botao principal">Salvar</button>
+          <button type="button" class="botao texto" id="btn-apagar-familiar">Apagar dados</button>
+        </div>
+        <p class="dica" id="familiar-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-combine">
+      <h2 id="titulo-combine">Combinados da família</h2>
+      <ul class="combinados">
+        <li><strong>Tenham uma palavra-segredo.</strong> Se alguém pedir dinheiro "da família", peça a palavra.</li>
+        <li><strong>Número novo pedindo dinheiro? Ligue no número antigo</strong> antes de qualquer Pix.</li>
+        <li><strong>Código que chega por SMS não se passa</strong> para ninguém, nem para quem diz ser do banco ou do WhatsApp.</li>
+        <li><strong>Banco não manda buscar cartão</strong> e não pede senha nem transferência para "conta segura".</li>
+      </ul>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-pagou">
+      <h2 id="titulo-pagou">Já fez o Pix ou passou dados?</h2>
+      <ol class="fazer">
+        <li>Ligue <strong>agora</strong> para o seu banco, pelo número que está atrás do cartão, e conte o que aconteceu. Peça a devolução pelo <strong>MED do Pix</strong>.</li>
+        <li>Registre um boletim de ocorrência. Em muitos estados dá para fazer pela delegacia on-line.</li>
+        <li>Avise a família e os contatos: o golpista pode tentar o mesmo com outras pessoas.</li>
+        <li>Se o WhatsApp foi roubado, entre em contato com o suporte do WhatsApp e ative a confirmação em duas etapas.</li>
+      </ol>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-instalar">
+      <h2 id="titulo-instalar">Deixe na tela do celular</h2>
+      <p>O Confere Aí funciona como um aplicativo, sem loja e sem cadastro, e abre mesmo sem internet depois da primeira visita.</p>
+      <ul class="combinados">
+        <li><strong>Android (Chrome):</strong> toque nos três pontinhos ⋮ e em "Adicionar à tela inicial".</li>
+        <li><strong>iPhone (Safari):</strong> toque em Compartilhar e em "Adicionar à Tela de Início".</li>
+      </ul>
+      <button type="button" class="botao secundario" id="btn-instalar" hidden>Instalar o Confere Aí</button>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Privacidade:</strong> a mensagem é analisada aqui, no seu navegador. O Confere Aí não tem servidor que receba mensagens e não guarda o que você cola. O nome e o telefone do familiar ficam só neste aparelho.</p>
+    <p>Os exemplos do site são <strong>fictícios</strong>. O Confere Aí ajuda a desconfiar, mas não substitui o banco nem a polícia. Em emergência, ligue 190.</p>
+    <p>Projeto do Hackathon de Natal Papo de Dev RJ 2026 · tema Segurança Pública · feito por Anny Gabrielly Gonçalves de Oliveira · <a href="https://github.com/annygabb/confere-ai">código aberto</a>.</p>
+  </footer>
+
+  <script src="js/analisador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
