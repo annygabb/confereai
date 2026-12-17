@@ -6,7 +6,7 @@
 **Área de atuação:** Analista de Sistemas  
 **Formato da entrega:** Site (aplicação web que funciona no navegador e pode ser instalada na tela do celular)  
 **Pitch:** descritivo com prints no [documento complementar](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto)  
-**Perfil para divulgação em caso de premiação:** https://www.linkedin.com/in/annygabrielly/ · GitHub: https://github.com/annygabb
+**Perfil para divulgação em caso de premiação:** https://www.linkedin.com/in/annygabrielly/ · GitHub: https://github.com/annygabb · Portfólio: https://portfolioanny.vercel.app/
 
 ## Sobre o projeto
 

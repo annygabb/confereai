@@ -2,8 +2,6 @@
 
 [← Apresentação do projeto](../README.md)
 
-> ⚠️ **ANTES DE ENVIAR, apague este bloco.** Só falta conferir a referência B7 (Estatuto da Pessoa Idosa): o site do Planalto não abriu no ambiente em que este documento foi escrito. As outras fontes foram abertas e conferidas em 17/12/2026.
-
 ## 1. O que motivou você a fazer esse projeto?
 
 **Resposta:**
@@ -130,7 +128,7 @@ Quando a mensagem é normal, ele não assusta à toa.
 
 ## Bibliografia
 
-Fontes abertas e conferidas em 17/12/2026, exceto a B7, marcada para conferir.
+Todas as fontes foram abertas e conferidas em 17/12/2026.
 
 ### B1 — 20º Anuário Brasileiro de Segurança Pública: 2026
 
@@ -201,10 +199,12 @@ Fontes abertas e conferidas em 17/12/2026, exceto a B7, marcada para conferir.
 ### B7 — Estatuto da Pessoa Idosa (Lei nº 10.741, de 1º de outubro de 2003)
 
 - **Autor ou instituição:** Presidência da República
-- **Publicação:** 2003, texto compilado
+- **Publicação:** 2003, texto compilado com as alterações posteriores
 - **Link ou identificação da fonte:** https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm
-- **Data de acesso:** ⚠️ CONFERIR (o site não abriu no ambiente em que o documento foi escrito)
-- **Informação utilizada:** dever da família, da comunidade, da sociedade e do poder público de assegurar com prioridade os direitos da pessoa idosa (art. 3º) ⚠️ CONFERIR
+- **Data de acesso:** 17/12/2026
+- **Informação utilizada:**
+  - art. 3º: "É obrigação da família, da comunidade, da sociedade e do poder público assegurar à pessoa idosa, com absoluta prioridade, a efetivação do direito à vida, à saúde, [...] à dignidade, ao respeito e à convivência familiar e comunitária" (redação dada pela Lei nº 14.423, de 2022);
+  - art. 4º: "Nenhuma pessoa idosa será objeto de qualquer tipo de negligência, discriminação, violência, crueldade ou opressão [...]".
 - **Onde foi utilizada:** pergunta 2, no público do projeto
 
 ### B8 — Novas ferramentas de segurança do Pix facilitam bloqueio e recuperação de recursos em casos de fraude
