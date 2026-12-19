@@ -5,7 +5,7 @@
 **Participante:** Anny Gabrielly Gonçalves de Oliveira  
 **Área de atuação:** Analista de Sistemas  
 **Formato da entrega:** Site (aplicação web que funciona no navegador e pode ser instalada na tela do celular)  
-**Pitch:** descritivo com prints no [documento complementar](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto)  
+**Pitch:** descritivo com prints no [documento complementar](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto), [vídeo de 37 s](docs/pitch/confere-ai-pitch.mp4) e [slides em PDF](docs/pitch/confere-ai-apresentacao.pdf)  
 **Perfil para divulgação em caso de premiação:** https://www.linkedin.com/in/annygabrielly/ · GitHub: https://github.com/annygabb · Portfólio: https://portfolioanny.vercel.app/
 
 ## Sobre o projeto
@@ -27,11 +27,11 @@ Com um toque, ela **avisa o familiar de confiança pelo WhatsApp**: a conversa a
 
 **Site publicado na HostGator:** [https://SEU-DOMINIO/confere-ai/]
 
-**Código-fonte:** https://github.com/annygabb/confere-ai
+**Código-fonte:** https://github.com/annygabb/confereai
 
 ## Versão entregue
 
-**Identificação da versão:** tag `entrega-hackathon`: https://github.com/annygabb/confere-ai/tree/entrega-hackathon. O link do commit correspondente também está no e-mail de submissão.
+**Identificação da versão:** tag `entrega-hackathon`: https://github.com/annygabb/confereai/tree/entrega-hackathon. O link do commit correspondente também está no e-mail de submissão.
 
 A versão acima é a que acompanha o primeiro e-mail de submissão. O site na HostGator corresponde a ela, e o repositório fica acessível e sem alterações de 21 a 25/12/2026, inclusive.
 
@@ -74,8 +74,8 @@ O número mais honesto é o da primeira rodada da validação: as regras ainda n
 - Web Speech API (voz), Notifications API e Service Worker (notificação, instalação e uso sem internet), Clipboard API (botão colar).
 - Link "clique para conversar" do WhatsApp (`https://wa.me/<número>?text=`).
 - Node.js 18 ou mais novo, só para rodar os testes (`node:test`). Não é preciso instalar nenhum pacote.
-- Hospedagem: HostGator (Apache), com `.htaccess` que força HTTPS.
-- **Uso de IA declarado:** o código, as mensagens fictícias e a documentação foram escritos com a ajuda de um assistente de IA (Claude, da Anthropic). As decisões e a revisão final são minhas.
+- Hospedagem: HostGator (Apache), com um `.htaccess` simples (tipos de arquivo e cache do service worker).
+- **Uso de IA declarado:** o código, as mensagens fictícias e a documentação foram escritos com a ajuda de um assistente de IA (Claude, da Anthropic). A narração do vídeo de pitch é uma voz sintética gerada na ElevenLabs (voz "Raquel") a partir do meu roteiro. As decisões e a revisão final são minhas.
 
 ## Como executar e testar
 
@@ -105,7 +105,7 @@ Para ver cada mensagem, use `node tests/avaliar.js --detalhe`.
 
 ### Publicar na HostGator
 
-1. No cPanel, ative o SSL do domínio (AutoSSL), porque as notificações e a instalação como app só funcionam com HTTPS.
+1. No cPanel, confira se o SSL do domínio está ativo (AutoSSL) e divulgue o endereço com `https://`. A análise funciona com ou sem HTTPS, mas a notificação e a instalação como app só funcionam com HTTPS.
 2. No Gerenciador de Arquivos, crie a pasta `public_html/confere-ai/` ou use a raiz `public_html/`.
 3. Envie `index.html`, `sw.js`, `manifest.webmanifest`, `.htaccess` e as pastas `css/`, `js/` e `icones/`. As pastas `dados/`, `tests/` e `docs/` não são necessárias para o site funcionar.
 4. Abra o endereço e confira um dos exemplos.
@@ -137,7 +137,7 @@ js/analisador.js        motor de análise: regras, checagem de links e máscara 
 js/app.js               tela: botões, WhatsApp, voz, simulação e notificação
 sw.js                   service worker: uso sem internet e notificação no Android
 manifest.webmanifest    instalação como app
-.htaccess               HTTPS na HostGator
+.htaccess               configuração simples para a HostGator (Apache)
 icones/                 ícone do site e do app
 dados/
   mensagens-ficticias.json   conjunto principal (fictício)
@@ -148,11 +148,15 @@ tests/
 docs/
   perguntas-projeto.md  quatro perguntas, pitch e bibliografia
   imagens/              prints do pitch
+  pitch/                vídeo do pitch e slides em PDF
+  roteiro-pitch.md      roteiro do vídeo, com o tempo de cada frase
 ```
 
 ## Documentação complementar
 
 Consulte o documento de [entendimento do projeto](docs/perguntas-projeto.md). Ele traz as respostas às quatro perguntas obrigatórias (motivação, impacto social, funcionamento e pitch) e a bibliografia com as fontes das informações apresentadas.
+
+Materiais do pitch: [vídeo](docs/pitch/confere-ai-pitch.mp4) (37 s, narrado e com legenda na tela), [slides em PDF](docs/pitch/confere-ai-apresentacao.pdf) e [roteiro](docs/roteiro-pitch.md).
 
 ## Limitações e próximos passos
 

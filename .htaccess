@@ -1,12 +1,15 @@
-# HostGator (Apache): força HTTPS. Notificações e o modo "app" do navegador só funcionam com HTTPS.
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# HostGator (Apache). Cada bloco só vale se o módulo existir, para não derrubar o site com erro 500.
+# Não força HTTPS aqui: se o SSL do domínio ainda não estiver ativo, o site continuaria abrindo.
+# Divulgue o endereço com https:// (notificação e instalação como app só funcionam com HTTPS).
 
-AddType application/manifest+json .webmanifest
-AddType image/svg+xml .svg
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+</IfModule>
 
 # O service worker não pode ficar preso em cache, senão as atualizações demoram.
-<Files "sw.js">
-  Header set Cache-Control "no-cache"
-</Files>
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

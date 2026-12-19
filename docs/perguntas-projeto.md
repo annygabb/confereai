@@ -100,6 +100,8 @@ Esses números valem só para esses conjuntos pequenos e fictícios. **Não são
 
 **Resposta:**
 
+O pitch tem três formatos: este texto com prints, um [vídeo de 37 s](pitch/confere-ai-pitch.mp4) com legenda na tela ([roteiro](roteiro-pitch.md)) e [slides em PDF](pitch/confere-ai-apresentacao.pdf).
+
 **"mãe, mudei de número, me faz um Pix?"** Essa mensagem não tem arma nem violência, mas leva as economias de muitas famílias. O golpe acontece em minutos, quando a pessoa está sozinha, com pressa e com medo de deixar um filho na mão.
 
 O **Confere Aí** coloca alguém do lado dela nesse momento. A pessoa cola a mensagem e, em um segundo, lê em letras grandes: **"Isso parece golpe. Tipo: falso parente. Não faça o Pix. Ligue no número de sempre."**
@@ -185,7 +187,7 @@ Todas as fontes foram abertas e conferidas em 17/12/2026.
 - **Link ou identificação da fonte:** https://developer.mozilla.org/en-US/docs/Web/API/Notification/requestPermission_static
 - **Data de acesso:** 17/12/2026
 - **Informação utilizada:** o recurso só funciona em contexto seguro (HTTPS) e devolve uma Promise com a escolha da pessoa ("granted" ou "denied")
-- **Onde foi utilizada:** botão "Mostrar notificação de verdade", `.htaccess` (HTTPS) e pergunta 3
+- **Onde foi utilizada:** botão "Mostrar notificação de verdade", orientação de publicar com HTTPS e pergunta 3
 
 ### B6 — SpeechSynthesis
 
