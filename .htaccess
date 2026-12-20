@@ -2,14 +2,39 @@
 # Não força HTTPS aqui: se o SSL do domínio ainda não estiver ativo, o site continuaria abrindo.
 # Divulgue o endereço com https:// (notificação e instalação como app só funcionam com HTTPS).
 
+Options -Indexes
+
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
   AddType image/svg+xml .svg
 </IfModule>
 
-# O service worker não pode ficar preso em cache, senão as atualizações demoram.
+# Arquivos internos (começados com ponto, como este .htaccess) não abrem pelo navegador.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
 <IfModule mod_headers.c>
+  # O service worker não pode ficar preso em cache, senão as atualizações demoram.
   <Files "sw.js">
     Header set Cache-Control "no-cache"
   </Files>
+
+  # Cabeçalhos de segurança.
+  # CSP: só carrega o que vem do próprio site. Não há script, estilo, fonte ou imagem de fora,
+  # e a página não pode ser aberta dentro de outro site (evita clickjacking).
+  # Os links do WhatsApp (wa.me) e de ligação (tel:) são navegação e continuam funcionando.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  # Não envia o endereço da página para outros sites (nem para o WhatsApp).
+  Header always set Referrer-Policy "no-referrer"
+  # O site não usa câmera, microfone, localização nem pagamento.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 </IfModule>

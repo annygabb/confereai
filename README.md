@@ -25,7 +25,7 @@ Com um toque, ela **avisa o familiar de confiança pelo WhatsApp**: a conversa a
 
 ## Acesso à entrega
 
-**Site publicado na HostGator:** [https://SEU-DOMINIO/confere-ai/]
+**Site publicado na HostGator:** https://annygabriellygoncalv1797010220182.2520032.meusitehostgator.com.br/confere-ai/
 
 **Código-fonte:** https://github.com/annygabb/confereai
 
@@ -74,7 +74,7 @@ O número mais honesto é o da primeira rodada da validação: as regras ainda n
 - Web Speech API (voz), Notifications API e Service Worker (notificação, instalação e uso sem internet), Clipboard API (botão colar).
 - Link "clique para conversar" do WhatsApp (`https://wa.me/<número>?text=`).
 - Node.js 18 ou mais novo, só para rodar os testes (`node:test`). Não é preciso instalar nenhum pacote.
-- Hospedagem: HostGator (Apache), com um `.htaccess` simples (tipos de arquivo e cache do service worker).
+- Hospedagem: HostGator (Apache). O `.htaccess` define os tipos de arquivo, o cache do service worker e os cabeçalhos de segurança: política de conteúdo (CSP) que só aceita arquivos do próprio site, bloqueio de abertura dentro de outro site (clickjacking), `nosniff`, `Referrer-Policy: no-referrer` (o endereço do site não vai para o WhatsApp), câmera, microfone e localização desligados e listagem de pastas bloqueada.
 - **Uso de IA declarado:** o código, as mensagens fictícias e a documentação foram escritos com a ajuda de um assistente de IA (Claude, da Anthropic). A narração do vídeo de pitch é uma voz sintética gerada na ElevenLabs (voz "Raquel") a partir do meu roteiro. As decisões e a revisão final são minhas.
 
 ## Como executar e testar
@@ -137,7 +137,7 @@ js/analisador.js        motor de análise: regras, checagem de links e máscara 
 js/app.js               tela: botões, WhatsApp, voz, simulação e notificação
 sw.js                   service worker: uso sem internet e notificação no Android
 manifest.webmanifest    instalação como app
-.htaccess               configuração simples para a HostGator (Apache)
+.htaccess               configuração da HostGator (Apache) e cabeçalhos de segurança
 icones/                 ícone do site e do app
 dados/
   mensagens-ficticias.json   conjunto principal (fictício)
