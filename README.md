@@ -31,7 +31,7 @@ Com um toque, ela **avisa o familiar de confiança pelo WhatsApp**: a conversa a
 
 ## Versão entregue
 
-**Identificação da versão:** tag `entrega-hackathon`: https://github.com/annygabb/confereai/tree/entrega-hackathon. O link do commit correspondente também está no e-mail de submissão.
+**Identificação da versão:** branch `versao-entregue`: https://github.com/annygabb/confereai/tree/versao-entregue. Ela aponta para o último commit de 20/12/2026, cujo link completo está no e-mail de submissão, e não recebe mais nenhum commit.
 
 A versão acima é a que acompanha o primeiro e-mail de submissão. O site na HostGator corresponde a ela, e o repositório fica acessível e sem alterações de 21 a 25/12/2026, inclusive.
 
